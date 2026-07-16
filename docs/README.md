@@ -56,7 +56,7 @@ Aplicación de escritorio para la gestión integral de tiendas. Funciona **100% 
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/tu-usuario/dajho-tienda.git
+git clone https://github.com/DavisDaniel16/dajho-tienda.git
 cd dajho-tienda
 
 # Instalar dependencias
