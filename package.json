@@ -1,0 +1,91 @@
+{
+  "name": "dajho",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "DAJHO - Sistema de gestión de ventas y contabilidad para tiendas",
+  "author": {
+    "name": "DAJHO",
+    "email": "dajho@ejemplo.com"
+  },
+  "main": "dist-electron/main/index.js",
+  "packageManager": "pnpm@10.8.0",
+  "scripts": {
+    "dev": "pnpm run build:electron && concurrently -k \"vite --port 5173\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "dev:direct": "concurrently -k \"vite --port 5173\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json && tsc -p tsconfig.preload.json && node scripts/ensure-preload-cjs.js",
+    "build": "pnpm run build:electron && pnpm run build:renderer",
+    "start": "pnpm run build && electron .",
+    "preview": "vite preview",
+    "postinstall": "electron-builder install-app-deps",
+    "dist": "pnpm run build && electron-builder",
+    "verify": "pnpm run build",
+    "typecheck": "tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.preload.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "build": {
+    "appId": "com.dajho.desktop",
+    "productName": "DAJHO",
+    "copyright": "Copyright © 2026 DAJHO",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon/DAJHO-WHITE.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DAJHO",
+      "deleteAppDataOnUninstall": true
+    },
+    "extraResources": [
+      {
+        "from": "build/",
+        "to": "build/",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.6",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/react-pdf": "^5.0.7",
+    "@types/xlsx": "^0.0.35",
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^8.2.0",
+    "cross-env": "^10.1.0",
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3",
+    "typescript": "^5.3.0",
+    "vite": "^7.2.7",
+    "vitest": "^4.1.10",
+    "wait-on": "^7.0.0"
+  },
+  "dependencies": {
+    "@react-pdf/renderer": "^4.5.1",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.11.1",
+    "electron-log": "^5.4.4",
+    "lucide-react": "^1.21.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0",
+    "xlsx": "^0.18.5",
+    "zod": "^3.22.0"
+  }
+}
